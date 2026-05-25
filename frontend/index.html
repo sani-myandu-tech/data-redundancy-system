@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Redundancy Removal System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-ring"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="/">
+      <div class="brand-icon">🛡️</div>
+      <div>
+        <span class="brand-text">DRRS</span>
+        <span class="brand-sub">Data Redundancy Removal System</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link active">Submit</a>
+      <a href="/dashboard.html" class="nav-link">Dashboard</a>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        <span>ONLINE</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">⚡ Cloud-Ready v1.0</div>
+    <h1 class="hero-title">
+      Prevent <span>Duplicate Data</span><br/>Before It Enters
+    </h1>
+    <p class="hero-desc">
+      Submit user records with SHA-256 hash validation. Duplicates are detected,
+      rejected, and logged in real-time.
+    </p>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <div class="grid-2">
+
+      <!-- Submission Form Card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📋</div>
+          <div>
+            <div class="card-title">User Data Submission</div>
+            <div class="card-subtitle">All records validated before storage</div>
+          </div>
+        </div>
+
+        <!-- Alert Area -->
+        <div id="alertArea"></div>
+
+        <!-- Form -->
+        <form id="submissionForm" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="name">
+              Full Name <span class="required">*</span>
+            </label>
+            <input
+              type="text" id="name" class="form-input"
+              placeholder="e.g. John Dlamini"
+              required minlength="2" maxlength="100"
+            />
+            <div class="form-feedback" id="nameFeedback"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">
+              Email Address <span class="required">*</span>
+            </label>
+            <input
+              type="email" id="email" class="form-input"
+              placeholder="e.g. john@example.com"
+              required
+            />
+            <div class="form-feedback" id="emailFeedback"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number</label>
+            <input
+              type="tel" id="phone" class="form-input"
+              placeholder="e.g. +27 81 234 5678"
+              maxlength="20"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="department">Department</label>
+            <input
+              type="text" id="department" class="form-input"
+              placeholder="e.g. Engineering"
+              maxlength="50"
+            />
+          </div>
+
+          <!-- SHA-256 Hash Preview -->
+          <div class="hash-preview" id="hashPreview" style="display:none">
+            <div class="hash-preview-label">🔐 SHA-256 Validation Hash (Preview)</div>
+            <div class="hash-value" id="hashValue">—</div>
+          </div>
+
+          <br/>
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <div class="btn-spinner"></div>
+            <span class="btn-text">🚀 Submit & Validate Record</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Info Panel -->
+      <div>
+        <!-- How It Works -->
+        <div class="card" style="margin-bottom:1.5rem">
+          <div class="card-header">
+            <div class="card-icon">⚙️</div>
+            <div>
+              <div class="card-title">How It Works</div>
+              <div class="card-subtitle">Validation pipeline</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="step-item" style="display:flex;gap:12px;align-items:flex-start">
+              <div style="min-width:28px;height:28px;background:var(--glow-blue);border:1px solid rgba(0,212,255,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--accent-primary)">01</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">Input Sanitization</div>
+                <div style="font-size:12px;color:var(--text-secondary)">HTML tags stripped, fields trimmed and normalized</div>
+              </div>
+            </div>
+            <div class="step-item" style="display:flex;gap:12px;align-items:flex-start">
+              <div style="min-width:28px;height:28px;background:var(--glow-blue);border:1px solid rgba(0,212,255,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--accent-primary)">02</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">SHA-256 Hash Generation</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Unique fingerprint generated from email + name</div>
+              </div>
+            </div>
+            <div class="step-item" style="display:flex;gap:12px;align-items:flex-start">
+              <div style="min-width:28px;height:28px;background:var(--glow-blue);border:1px solid rgba(0,212,255,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--accent-primary)">03</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">Duplicate Detection</div>
+                <div style="font-size:12px;color:var(--text-secondary)">MongoDB queried for email and hash matches</div>
+              </div>
+            </div>
+            <div class="step-item" style="display:flex;gap:12px;align-items:flex-start">
+              <div style="min-width:28px;height:28px;background:var(--glow-blue);border:1px solid rgba(0,212,255,0.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--accent-primary)">04</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:2px">Store or Reject</div>
+                <div style="font-size:12px;color:var(--text-secondary)">Unique records stored; duplicates logged and rejected</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Stats Mini Card -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon">📊</div>
+            <div>
+              <div class="card-title">Live System Stats</div>
+              <div class="card-subtitle">Real-time counters</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div>
+              <div class="stat-number text-accent" id="miniTotal">—</div>
+              <div class="stat-label">Stored Records</div>
+            </div>
+            <div>
+              <div class="stat-number text-danger" id="miniDups">—</div>
+              <div class="stat-label">Duplicates Blocked</div>
+            </div>
+          </div>
+          <div class="progress-bar" style="margin-top:12px">
+            <div class="progress-fill" id="dupProgressBar" style="width:0%"></div>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:6px;font-family:var(--font-mono)">
+            Duplicate rate: <span id="dupRate">0%</span>
+          </div>
+          <br/>
+          <a href="/dashboard.html" class="btn btn-secondary" style="width:100%;font-size:13px">
+            📈 View Full Dashboard →
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="text-accent">DRRS</span> — Data Redundancy Removal System &nbsp;|&nbsp;
+    Cloud Computing Project &nbsp;|&nbsp;
+    Node.js · Express.js · MongoDB · SHA-256
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

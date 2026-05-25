@@ -1,0 +1,29 @@
+{
+  "name": "data-redundancy-removal-system",
+  "version": "1.0.0",
+  "description": "Cloud-based Data Redundancy Removal System - detects and prevents duplicate data storage",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "test": "node tests/test.js"
+  },
+  "keywords": ["nodejs", "express", "mongodb", "data-redundancy", "cloud"],
+  "author": "Data Redundancy Team",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "mongoose": "^8.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

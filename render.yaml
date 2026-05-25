@@ -1,0 +1,21 @@
+# render.yaml — Render Cloud Deployment Configuration
+# Deploy to https://render.com
+
+services:
+  - type: web
+    name: data-redundancy-system
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false   # Set manually in Render dashboard
+      - key: HASH_SECRET
+        sync: false   # Set manually in Render dashboard
+    healthCheckPath: /api/health

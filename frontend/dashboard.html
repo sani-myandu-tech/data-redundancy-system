@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — DRRS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+</head>
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-ring"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a class="navbar-brand" href="/">
+      <div class="brand-icon">🛡️</div>
+      <div>
+        <span class="brand-text">DRRS</span>
+        <span class="brand-sub">Data Redundancy Removal System</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="nav-link">Submit</a>
+      <a href="/dashboard.html" class="nav-link active">Dashboard</a>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        <span>LIVE</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-container" style="max-width:1300px">
+
+    <!-- Dashboard Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem">
+      <div>
+        <h1 style="font-size:1.5rem;font-weight:700">Admin Dashboard</h1>
+        <p style="color:var(--text-secondary);font-size:13px;margin-top:2px">
+          Real-time analytics for the Data Redundancy Removal System
+        </p>
+      </div>
+      <button class="btn btn-secondary" onclick="loadDashboard()" style="font-size:13px">
+        🔄 Refresh Data
+      </button>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-number text-accent" id="statTotal">—</div>
+        <div class="stat-label">Total Records Stored</div>
+        <div class="stat-trend" id="statTotalTrend">Loading...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number text-danger" id="statDuplicates">—</div>
+        <div class="stat-label">Duplicates Prevented</div>
+        <div class="stat-trend" id="statDupTrend">Loading...</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number text-warning" id="statRate">—</div>
+        <div class="stat-label">Duplicate Rate %</div>
+        <div style="margin-top:6px">
+          <div class="progress-bar">
+            <div class="progress-fill" id="rateBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number text-success" id="statClean">—</div>
+        <div class="stat-label">Data Integrity Score</div>
+        <div class="stat-trend" style="color:var(--accent-success)">
+          Protected by SHA-256
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="grid-2" style="margin-bottom:1.5rem">
+
+      <!-- Recent Users -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">👥</div>
+          <div>
+            <div class="card-title">Recently Stored Records</div>
+            <div class="card-subtitle">Last 5 unique entries</div>
+          </div>
+        </div>
+        <div id="recentUsersContainer">
+          <div class="empty-state">
+            <div class="loader-ring" style="margin:0 auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Duplicate Breakdown -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔍</div>
+          <div>
+            <div class="card-title">Duplicate Reason Breakdown</div>
+            <div class="card-subtitle">Classification of rejected entries</div>
+          </div>
+        </div>
+        <div id="reasonBreakdownContainer">
+          <div class="empty-state">
+            <div class="loader-ring" style="margin:0 auto"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Duplicate Logs Table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🚫</div>
+        <div>
+          <div class="card-title">Duplicate Attempt Log</div>
+          <div class="card-subtitle">Audit trail of all rejected submissions</div>
+        </div>
+      </div>
+
+      <div id="logsTableContainer">
+        <div class="empty-state">
+          <div class="loader-ring" style="margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Users Table -->
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-header">
+        <div class="card-icon">🗄️</div>
+        <div>
+          <div class="card-title">All Stored Users</div>
+          <div class="card-subtitle">Complete unique record database</div>
+        </div>
+      </div>
+
+      <div id="usersTableContainer">
+        <div class="empty-state">
+          <div class="loader-ring" style="margin:0 auto"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span class="text-accent">DRRS</span> — Data Redundancy Removal System &nbsp;|&nbsp;
+    Admin Dashboard &nbsp;|&nbsp; Node.js · Express.js · MongoDB · SHA-256
+  </footer>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
