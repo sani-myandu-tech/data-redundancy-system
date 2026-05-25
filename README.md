@@ -136,7 +136,7 @@ data-redundancy-system/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/data-redundancy-system.git
+git clone https://github.com/sani-mnyandu-tech/data-redundancy-system.git
 cd data-redundancy-system
 ```
 
@@ -191,9 +191,9 @@ POST /api/users/submit
 Content-Type: application/json
 
 {
-  "name": "Jane Dlamini",
-  "email": "jane@example.com",
-  "phone": "+27 81 234 5678",
+  "name": "Lungisani Mnyandu",
+  "email": "lungisanimnyandu485@gmail.com",
+  "phone": "+27 72 236 5747",
   "department": "Engineering"
 }
 ```
@@ -205,8 +205,8 @@ Content-Type: application/json
   "message": "✅ User record submitted and stored successfully.",
   "data": {
     "id": "64abc...",
-    "name": "Jane Dlamini",
-    "email": "jane@example.com",
+    "name": "Lungisani Mnyandu",
+    "email": "lungisanimnyandu485@gmail.com",
     "createdAt": "2025-01-15T10:30:00.000Z"
   }
 }
@@ -309,9 +309,5 @@ Test suite covers:
 ---
 
 ## 📄 License
+MIT © 2024 Lungisani Mnyandu
 
-MIT License — free to use for educational and internship purposes.
-
----
-
-*Built as a cloud computing internship project demonstrating full-stack development, REST API design, database engineering, and cloud deployment readiness.*
